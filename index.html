@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrapeVision — Cluster Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ══════════════════════════════════
+         HEADER
+    ══════════════════════════════════ -->
+    <header class="site-header">
+      <div class="logo">
+        <div class="logo-icon">🍇</div>
+        <div class="logo-text">
+          <span class="brand">GrapeVision</span>
+          <span class="sub">Cluster Detection System</span>
+        </div>
+      </div>
+
+      <nav class="header-nav">
+        <div class="status-pill">
+          <div class="status-dot"></div>
+          Model Ready
+        </div>
+        <button class="nav-link active" data-tab="detect" onclick="UI.showTab('detect')">Detect</button>
+        <button class="nav-link" data-tab="history" onclick="UI.showTab('history')">History</button>
+      </nav>
+    </header>
+
+    <!-- ══════════════════════════════════
+         MAIN CONTENT
+    ══════════════════════════════════ -->
+    <main class="main-content">
+
+      <!-- ─── DETECT TAB ─── -->
+      <section id="tab-detect" class="tab-section active">
+
+        <div class="page-header animate-fade-up">
+          <p class="eyebrow">🌿 AI-Powered Analysis</p>
+          <h1>Grape Cluster<br><em>Detection</em></h1>
+          <p class="subtitle">Upload vineyard images for automated grape cluster identification, precise counting, and detailed CSV reporting.</p>
+        </div>
+
+        <div class="workspace animate-fade-up delay-1">
+
+          <!-- LEFT COLUMN -->
+          <div class="workspace-main">
+
+            <!-- Upload Card -->
+            <div class="card" id="upload-card">
+              <div class="card-header">
+                <span class="card-title">Image Input</span>
+                <span class="card-badge" id="file-count-badge">No files</span>
+              </div>
+              <div class="upload-zone">
+
+                <div class="drop-area" id="drop-area">
+                  <div class="drop-icon">🍇</div>
+                  <p class="drop-title">Drop images here or click to browse</p>
+                  <p class="drop-sub">JPG · PNG · WEBP &nbsp;·&nbsp; Multiple files supported</p>
+                  <input type="file" id="file-input" class="drop-input" accept="image/*" multiple />
+                </div>
+
+                <div class="preview-grid" id="preview-grid"></div>
+
+                <div class="progress-wrap" id="progress-wrap">
+                  <div class="progress-label">
+                    <span id="progress-label-text">Analyzing…</span>
+                    <span id="progress-pct">0%</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                  </div>
+                </div>
+
+                <button class="run-btn" id="run-btn" disabled>
+                  <div class="spinner" id="spinner"></div>
+                  <span id="run-btn-text">🔍 &nbsp;Run Detection</span>
+                </button>
+
+              </div>
+            </div><!-- /upload-card -->
+
+            <!-- Results -->
+            <div class="results-section" id="results-section">
+              <div class="section-row">
+                <h2 class="section-title">Detection Results</h2>
+                <div class="tab-bar">
+                  <button class="tab active" data-view="grid">Grid</button>
+                  <button class="tab" data-view="list">List</button>
+                </div>
+              </div>
+              <div class="results-grid" id="results-grid"></div>
+            </div>
+
+          </div><!-- /workspace-main -->
+
+          <!-- RIGHT SIDEBAR -->
+          <aside class="sidebar">
+
+            <!-- Visual Count -->
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Visual Count</span>
+                <span class="card-badge" id="session-badge">Session</span>
+              </div>
+              <div class="count-display">
+                <p class="count-label">Total Grapes Detected</p>
+                <div class="count-main" id="total-count">—</div>
+                <div class="count-bars" id="count-bars">
+                  <p class="count-empty">No results yet</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Exports -->
+            <div class="card exports-card">
+              <div class="card-header">
+                <span class="card-title">Export</span>
+              </div>
+              <div class="card-body">
+                <button class="export-btn" id="export-csv-btn" disabled>
+                  <div class="export-icon csv">📊</div>
+                  <div class="export-info">
+                    <p class="export-title">Download CSV Report</p>
+                    <p class="export-desc">Counts · Confidence · Metadata</p>
+                  </div>
+                </button>
+                <button class="export-btn" id="export-img-btn" disabled>
+                  <div class="export-icon img">🖼</div>
+                  <div class="export-info">
+                    <p class="export-title">Download Annotated Images</p>
+                    <p class="export-desc">Bounding boxes overlaid</p>
+                  </div>
+                </button>
+                <button class="export-btn" id="export-rpt-btn" disabled>
+                  <div class="export-icon rpt">📋</div>
+                  <div class="export-info">
+                    <p class="export-title">Full JSON Report</p>
+                    <p class="export-desc">All detections · Session data</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+          </aside><!-- /sidebar -->
+
+        </div><!-- /workspace -->
+
+      </section><!-- /tab-detect -->
+
+      <!-- ─── HISTORY TAB ─── -->
+      <section id="tab-history" class="tab-section">
+
+        <div class="page-header animate-fade-up">
+          <p class="eyebrow">📁 Reproducible Sessions</p>
+          <h1>Detection <em>History</em></h1>
+          <p class="subtitle">All past detection sessions saved locally. Replay, export, or compare results.</p>
+        </div>
+
+        <div class="section-row">
+          <h2 class="section-title" id="history-count-label">All Sessions</h2>
+          <button class="clear-btn" id="clear-history-btn">Clear All</button>
+        </div>
+
+        <div class="history-list" id="history-list">
+          <div class="empty-state">
+            <div class="es-icon">🕓</div>
+            <p>No history yet. Run a detection to see results here.</p>
+          </div>
+        </div>
+
+      </section><!-- /tab-history -->
+
+    </main>
+  </div><!-- /app -->
+
+  <!-- ══════════════════════════════════
+       DETAIL MODAL
+  ══════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Detection Detail</h3>
+        <button class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <img class="modal-img" id="modal-img" src="" alt="Detection result" />
+        <div class="modal-stats">
+          <div class="modal-stat">
+            <div class="val" id="modal-count">—</div>
+            <div class="lbl">Grapes</div>
+          </div>
+          <div class="modal-stat">
+            <div class="val" id="modal-conf">—</div>
+            <div class="lbl">Confidence</div>
+          </div>
+          <div class="modal-stat">
+            <div class="val" id="modal-clusters">—</div>
+            <div class="lbl">Clusters</div>
+          </div>
+        </div>
+        <div id="modal-detections-table"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       TOAST CONTAINER
+  ══════════════════════════════════ -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- ══════════════════════════════════
+       SCRIPTS (order matters)
+  ══════════════════════════════════ -->
+  <script src="js/utils.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/detection.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

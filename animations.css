@@ -1,0 +1,113 @@
+/* ════════════════════════════════════════════════
+   animations.css  —  Keyframes & Motion Utilities
+   ════════════════════════════════════════════════ */
+
+/* ── STATUS DOT PULSE ── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.85); }
+}
+
+.status-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+/* ── SPINNER ── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner.visible {
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── FADE UP (page sections) ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s var(--ease-out) both;
+}
+
+.delay-1 { animation-delay: 0.10s; }
+.delay-2 { animation-delay: 0.18s; }
+.delay-3 { animation-delay: 0.26s; }
+
+/* ── MODAL ENTRY ── */
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(12px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+.modal-overlay.open .modal {
+  animation: modalIn 0.30s var(--ease-spring) both;
+}
+
+/* ── TOAST SLIDE IN ── */
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toastFadeOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(18px); }
+}
+
+.toast {
+  animation: toastSlideIn 0.28s var(--ease-out) both;
+}
+
+.toast.removing {
+  animation: toastFadeOut 0.25s var(--ease-out) forwards;
+}
+
+/* ── RESULT CARD STAGGER ── */
+@keyframes cardAppear {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.result-card {
+  animation: cardAppear 0.4s var(--ease-out) both;
+}
+
+/* ── HISTORY ITEM APPEAR ── */
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.history-item {
+  animation: slideRight 0.35s var(--ease-out) both;
+}
+
+/* ── COUNT NUMBER POP ── */
+@keyframes countPop {
+  0%   { transform: scale(0.8); opacity: 0; }
+  70%  { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.count-main.pop {
+  animation: countPop 0.5s var(--ease-spring) both;
+}
+
+/* ── PROGRESS BAR SHIMMER ── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.progress-fill.active {
+  background: linear-gradient(
+    90deg,
+    var(--grape) 0%,
+    var(--gold)   40%,
+    var(--grape)  80%
+  );
+  background-size: 200% auto;
+  animation: shimmer 1.6s linear infinite;
+}

@@ -1,0 +1,137 @@
+/* ════════════════════════════════════════════════
+   base.css  —  CSS Variables · Reset · Typography
+   ════════════════════════════════════════════════ */
+
+/* ── DESIGN TOKENS ── */
+:root {
+  /* Palette */
+  --ink:          #0e0c0a;
+  --parchment:    #f7f3ee;
+  --grape:        #4a1a6e;
+  --grape-mid:    #6b2fa0;
+  --grape-light:  #9b59d0;
+  --grape-glow:   rgba(107, 47, 160, 0.18);
+  --vine:         #2e5c1e;
+  --gold:         #c9a84c;
+  --gold-light:   #e8c97a;
+  --mist:         #e8e2f5;
+  --danger:       #8b0000;
+
+  /* Semantic */
+  --border:       rgba(74, 26, 110, 0.15);
+  --card-bg:      rgba(255, 253, 250, 0.88);
+  --shadow-sm:    0 2px 12px rgba(74, 26, 110, 0.06);
+  --shadow:       0 8px 40px rgba(74, 26, 110, 0.10);
+  --shadow-lg:    0 20px 60px rgba(74, 26, 110, 0.18);
+
+  /* Shape */
+  --radius:       18px;
+  --radius-sm:    10px;
+  --radius-xs:    7px;
+
+  /* Motion */
+  --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── RESET ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Sora', sans-serif;
+  background-color: var(--parchment);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ── BACKGROUND ATMOSPHERICS ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 10%,  rgba(107, 47, 160, 0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 10% 80%,  rgba(46,  92,  30, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,  rgba(201,168, 76, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Grain texture */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* ── TYPOGRAPHY ── */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(32px, 4vw, 56px);
+  color: var(--grape);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+
+h1 em {
+  font-style: italic;
+  background: linear-gradient(90deg, var(--grape-mid), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--grape);
+}
+
+h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--grape);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 47, 160, 0.20);
+  border-radius: 100px;
+}
